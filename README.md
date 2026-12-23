@@ -117,7 +117,7 @@ Policies written for `request.jwt.claims`, the name PostgREST uses, can read the
 
 - **One app per server.** There are no organizations, tenants or shared sign-in between apps.
 - **An access token works until it ends,** 10 minutes by default, even after sign-out. The server's own calls check the session each time; your services check only the token.
-- **100 wrong passwords in an hour lock password sign-in for that account,** whoever sent them. The person can still sign in with an emailed code.
+- **After 100 passwords tried in an hour, right or wrong, password sign-in for that account is refused** until the hour is over, whoever tried them. The person can still sign in with an emailed code.
 - **Whoever can write to the `auth` schema controls every account.** Give no other login more than the grants above.
 - **An emailed link finishes in the browser that asked for it.** Opened on another device it cannot sign the app in: the code in the same email works there.
 - **An email that could not be sent is only logged.** The caller is not told, since the answer would show who has an account.

@@ -85,6 +85,7 @@ Limits are counted in the database, so all copies of the server share them:
 | Emails to one person from anywhere                        | 30 in an hour                 |
 | Emails caused by one address                              | 30 in an hour                 |
 | Tries at one emailed code                                 | 5                             |
+| Wrong secret keys from one address                        | 20 in 10 minutes              |
 | Wrong second factors for one person                       | 10, then a wait of 15 minutes |
 
 An IPv6 caller counts by its /64 network, and all of a /48 together by ten times the limit, or twice for emails to one person.
