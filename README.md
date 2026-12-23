@@ -1,6 +1,6 @@
-# rowauth
+# rowsignin
 
-rowauth is a sign-in server for one app. It keeps your users in your own Postgres, and gives your app short-lived signed tokens that any service can check.
+rowsignin is a sign-in server for one app. It keeps your users in your own Postgres, and gives your app short-lived signed tokens that any service can check.
 
 **Status: alpha.** Anything may change between versions. Sign-in with providers was tested with a local OpenID Connect provider only, not with real Google, GitHub, Microsoft, GitLab or Discord accounts.
 
@@ -23,7 +23,7 @@ You need Docker, and `curl` and `jq` for the calls.
 1. Get the code, make the local secrets, and start the server with a Postgres, a local mailbox and an example app.
 
    ```sh
-   git clone https://github.com/anbturki/rowauth.git && cd rowauth
+   git clone https://github.com/anbturki/rowsignin.git && cd rowsignin
    sh scripts/setup.sh
    docker compose up -d --build --wait
    ```
@@ -59,7 +59,7 @@ You need Docker, and `curl` and `jq` for the calls.
 
 ## Use it on your database
 
-The server is the image `ghcr.io/anbturki/rowauth:next`, for amd64 and arm64.
+The server is the image `ghcr.io/anbturki/rowsignin:next`, for amd64 and arm64.
 
 1. Make a login for it, as an administrator. It is tested on PostgreSQL 18.
 

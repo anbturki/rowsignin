@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "rowauth-workspace",
+      "name": "rowsignin-workspace",
       "devDependencies": {
         "@biomejs/biome": "2.6.10",
         "@types/bun": "1.4.3",
@@ -11,11 +11,11 @@
       },
     },
     "client": {
-      "name": "rowauth",
+      "name": "rowsignin",
       "version": "0.1.0-alpha.1",
     },
     "server": {
-      "name": "rowauth-server",
+      "name": "rowsignin-server",
       "dependencies": {
         "better-auth": "1.7.30",
         "fetchwarden": "0.1.0-alpha.2",
@@ -333,9 +333,9 @@
 
     "rou3": ["rou3@0.9.2", "", {}, "sha512-3SOzvaAg8rkHrXtRjpCvCvbyO5to9oOO27Z/XqHEYXfMRVSw/qMIVdmaOk9W2lcRLtR6dlqTjo9hDeJk70QBYQ=="],
 
-    "rowauth": ["rowauth@workspace:client"],
+    "rowsignin": ["rowsignin@workspace:client"],
 
-    "rowauth-server": ["rowauth-server@workspace:server"],
+    "rowsignin-server": ["rowsignin-server@workspace:server"],
 
     "run-applescript": ["run-applescript@7.1.0", "", {}, "sha512-DPe5pVFaAsinSaV6QjQ6gdiedWDcRCbUuiQfQa2wmWV7+xC9bGulGI8+TdRmoFkAPaBXk8CrAbnlY2ISniJ47Q=="],
 

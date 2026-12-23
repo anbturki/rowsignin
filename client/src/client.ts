@@ -31,8 +31,8 @@ export interface RedirectOptions {
 
 type StepAnswer = TokenAnswer | { readonly mfa_token: string };
 
-const SESSION_KEY = "rowauth.session";
-const PENDING_KEY = "rowauth.pending";
+const SESSION_KEY = "rowsignin.session";
+const PENDING_KEY = "rowsignin.pending";
 
 export class SignInClient {
   readonly #url: string;

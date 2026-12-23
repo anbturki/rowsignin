@@ -1,5 +1,5 @@
 {
-  "name": "rowauth-server",
+  "name": "rowsignin-server",
   "type": "module",
   "license": "Apache-2.0",
   "private": true,

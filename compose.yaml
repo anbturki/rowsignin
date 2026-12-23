@@ -1,6 +1,6 @@
 # The quickstart: the server, its Postgres, a local mailbox and an example app.
 # Run `sh scripts/setup.sh` once first; it writes the .env read here.
-name: rowauth
+name: rowsignin
 
 services:
   postgres:
@@ -28,7 +28,7 @@ services:
       - "127.0.0.1:3842:8025"
 
   server:
-    image: rowauth:local
+    image: rowsignin:local
     build: .
     environment:
       AUTH_PUBLIC_URL: http://127.0.0.1:3840

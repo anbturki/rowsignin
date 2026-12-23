@@ -1,9 +1,9 @@
 {
-  "name": "rowauth",
+  "name": "rowsignin",
   "type": "module",
   "version": "0.1.0-alpha.1",
   "license": "Apache-2.0",
-  "description": "Client for the rowauth sign-in server",
+  "description": "Client for the rowsignin sign-in server",
   "sideEffects": false,
   "files": [
     "dist",
@@ -25,11 +25,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anbturki/rowauth.git",
+    "url": "git+https://github.com/anbturki/rowsignin.git",
     "directory": "client"
   },
-  "homepage": "https://github.com/anbturki/rowauth#readme",
+  "homepage": "https://github.com/anbturki/rowsignin#readme",
   "bugs": {
-    "url": "https://github.com/anbturki/rowauth/issues"
+    "url": "https://github.com/anbturki/rowsignin/issues"
   }
 }

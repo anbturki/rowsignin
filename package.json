@@ -1,5 +1,5 @@
 {
-  "name": "rowauth-workspace",
+  "name": "rowsignin-workspace",
   "type": "module",
   "private": true,
   "license": "Apache-2.0",
@@ -17,6 +17,6 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "sh scripts/test.sh",
-    "build": "bun run --filter rowauth build"
+    "build": "bun run --filter rowsignin build"
   }
 }

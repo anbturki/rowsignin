@@ -1,9 +1,9 @@
-# rowauth
+# rowsignin
 
-The TypeScript client for [rowauth](https://github.com/anbturki/rowauth), a sign-in server that keeps your users in your own Postgres. It has no dependencies.
+The TypeScript client for [rowsignin](https://github.com/anbturki/rowsignin), a sign-in server that keeps your users in your own Postgres. It has no dependencies.
 
 ```sh
-npm install rowauth@next
+npm install rowsignin@next
 ```
 
 Alpha: anything may change between versions.
@@ -11,7 +11,7 @@ Alpha: anything may change between versions.
 Send people to the server's own pages, and take them back:
 
 ```ts
-import { SignInClient } from "rowauth";
+import { SignInClient } from "rowsignin";
 
 const auth = new SignInClient({
   url: "https://auth.example.com",
@@ -47,7 +47,7 @@ Without `storage`, the session is kept in memory and a reload ends it. With `loc
 Manage users from your own server:
 
 ```ts
-import { AdminClient } from "rowauth";
+import { AdminClient } from "rowsignin";
 
 const admin = new AdminClient({ url, secretKey });
 const user = await admin.createUser({ email: "alice@example.com" });

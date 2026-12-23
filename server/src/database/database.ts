@@ -135,7 +135,7 @@ export function openDatabase(options: DatabaseOptions) {
     max: options.poolSize,
     connectionTimeoutMillis: 5000,
     statement_timeout: 15_000,
-    application_name: "rowauth",
+    application_name: "rowsignin",
   });
   pool.on("error", (error) =>
     options.logger.warn({ err: error }, "an idle database connection closed"),
