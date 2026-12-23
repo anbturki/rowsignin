@@ -1,0 +1,11 @@
+rowauth
+Copyright 2026 The rowauth authors
+
+This project bundles two lists, unchanged, each under the MIT licence:
+
+- server/data/common-passwords: from SecLists
+  (https://github.com/danielmiessler/SecLists), whose licence is in
+  server/data/common-passwords/LICENSE.
+- server/data/disposable-email-domains: from mailchecker
+  (https://github.com/FGRibreau/mailchecker), whose licence is in
+  server/data/disposable-email-domains/LICENSE.

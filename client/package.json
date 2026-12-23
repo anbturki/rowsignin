@@ -1,0 +1,35 @@
+{
+  "name": "rowauth",
+  "type": "module",
+  "version": "0.1.0-alpha.1",
+  "license": "Apache-2.0",
+  "description": "Client for the rowauth sign-in server",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "bun run build",
+    "version:bump": "npm version --no-git-tag-version --no-workspaces-update --preid alpha"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/rowauth.git",
+    "directory": "client"
+  },
+  "homepage": "https://github.com/anbturki/rowauth#readme",
+  "bugs": {
+    "url": "https://github.com/anbturki/rowauth/issues"
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example app</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        font: 0.9375rem / 1.45 system-ui, sans-serif;
+      }
+    </style>
+    <script type="module" src="./app.ts"></script>
+  </head>
+  <body>
+    <p id="status">Not signed in.</p>
+    <button id="sign-in" type="button">Sign in</button>
+    <button id="sign-out" type="button" hidden>Sign out</button>
+  </body>
+</html>

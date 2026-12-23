@@ -1,0 +1,68 @@
+# The quickstart: the server, its Postgres, a local mailbox and an example app.
+# Run `sh scripts/setup.sh` once first; it writes the .env read here.
+name: rowauth
+
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run sh scripts/setup.sh first}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?run sh scripts/setup.sh first}
+    ports:
+      - "127.0.0.1:3841:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./examples/quickstart/database.sql:/docker-entrypoint-initdb.d/database.sql:ro
+    healthcheck:
+      # Over TCP: the image's first start answers on its socket before the database is ready to use.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Mailpit 1.33.0, MIT: keeps every email here instead of sending it.
+  mail:
+    image: axllent/mailpit:v1.33.0@sha256:9b3a463be15354c0f0eba91697d80e3e0d8a5623ef0e627cacc836bc17fd5231
+    ports:
+      - "127.0.0.1:3842:8025"
+
+  server:
+    image: rowauth:local
+    build: .
+    environment:
+      AUTH_PUBLIC_URL: http://127.0.0.1:3840
+      AUTH_APP_NAME: Example app
+      AUTH_DATABASE_URL: postgres://signin:${AUTH_DB_PASSWORD}@postgres:5432/app
+      AUTH_ENCRYPTION_KEY: ${AUTH_ENCRYPTION_KEY:?run sh scripts/setup.sh first}
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?run sh scripts/setup.sh first}
+      AUTH_REDIRECT_URLS: http://localhost:3843/
+      AUTH_SMTP_URL: smtp://mail:1025
+      AUTH_SMTP_ALLOW_PLAINTEXT: "true"
+      AUTH_EMAIL_FROM: Example app <auth@example.com>
+    ports:
+      - "127.0.0.1:3840:3840"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mail:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  app:
+    image: oven/bun:1.4.2-slim@sha256:cb3bbbb08e13a4a2ff400f24c7a2a1d5efa83f6ef8544d52d95a519631e2fc61
+    command: ["bun", "/app/examples/quickstart/server.ts"]
+    volumes:
+      - ./examples:/app/examples:ro
+      - ./client/src:/app/client/src:ro
+    ports:
+      - "127.0.0.1:3843:3843"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  postgres-data:

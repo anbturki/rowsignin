@@ -1,0 +1,11 @@
+*
+!package.json
+!bun.lock
+!LICENSE
+!NOTICE
+!client/package.json
+!client/src
+!server/package.json
+!server/data
+!server/migrations
+!server/src
