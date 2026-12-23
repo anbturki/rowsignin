@@ -137,9 +137,11 @@ export function openDatabase(options: DatabaseOptions) {
     statement_timeout: 15_000,
     application_name: "rowsignin",
   });
-  pool.on("error", (error) =>
-    options.logger.warn({ err: error }, "an idle database connection closed"),
-  );
+  const onError = (error: Error) =>
+    options.logger.warn({ err: error }, "a database connection closed");
+  pool.on("error", onError);
+  /** The pool listens only to idle connections, and an error nobody listens to ends the process. */
+  pool.on("connect", (client) => client.on("error", onError));
   const dialect = new PostgresDialect({ pool });
   const database = new Kysely<Tables>({ dialect }).withSchema(DATABASE_SCHEMA);
   return { pool, dialect, database };
