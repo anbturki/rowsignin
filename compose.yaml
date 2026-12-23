@@ -38,7 +38,7 @@ services:
       AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?run sh scripts/setup.sh first}
       AUTH_REDIRECT_URLS: http://localhost:3843/
       AUTH_SMTP_URL: smtp://mail:1025
-      AUTH_SMTP_ALLOW_PLAINTEXT: "true"
+      AUTH_SMTP_ALLOW_PLAINTEXT: mail
       AUTH_EMAIL_FROM: Example app <auth@example.com>
     ports:
       - "127.0.0.1:3840:3840"

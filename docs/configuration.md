@@ -41,9 +41,9 @@ Any variable can come from a file instead: set `<NAME>_FILE` to its path.
 
 ## Email
 
-| Variable                    | Default | What it is                                                                   |
-| --------------------------- | ------- | ---------------------------------------------------------------------------- |
-| `AUTH_SMTP_ALLOW_PLAINTEXT` | `false` | `true` sends without TLS. Only for a mail server on your own private network |
+| Variable                    | Default | What it is                                                                                                                                                                                                                                 |
+| --------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `AUTH_SMTP_ALLOW_PLAINTEXT` | `false` | Comma-separated hosts that may get email without TLS, such as `mail`. Only for a mail server on your own private network. The server does not start when `AUTH_SMTP_URL` is `smtp` and its host is not on the list. `true` allows any host |
 
 ## Providers
 
@@ -68,9 +68,9 @@ Requests to providers never go to a private address. For a provider inside your 
 
 ## Proxies
 
-| Variable               | Default | What it is                                                                                                                                         |
-| ---------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AUTH_TRUSTED_PROXIES` | none    | Comma-separated addresses, ranges or host names of your own proxies, such as `10.0.0.0/8` or `gateway`. A name is looked up again every 30 seconds |
+| Variable               | Default | What it is                                                                                                                                                                                       |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `AUTH_TRUSTED_PROXIES` | none    | Comma-separated addresses, ranges or host names of your own proxies, such as `10.0.0.0/8` or `gateway`. A name is looked up again every 30 seconds, and logged when it stops or starts resolving |
 
 The caller's address decides rate limits. The server believes `X-Forwarded-For` only from these proxies, and reads it from the right, past every proxy on the list.
 

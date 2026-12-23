@@ -37,6 +37,7 @@ export class TrustedProxies {
   readonly #ranges: readonly string[];
   readonly #hosts: readonly string[];
   readonly #lastFound = new Map<string, readonly string[]>();
+  readonly #unresolved = new Set<string>();
 
   constructor(
     entries: readonly string[],
@@ -57,9 +58,15 @@ export class TrustedProxies {
       const found = await lookup(host, { all: true });
       const addresses = found.map(({ address }) => address);
       this.#lastFound.set(host, addresses);
+      if (this.#unresolved.delete(host)) {
+        this.logger.info({ host }, "a trusted proxy's name resolves now");
+      }
       return addresses;
     } catch {
-      this.logger.warn({ host }, "a trusted proxy's name did not resolve");
+      if (!this.#unresolved.has(host)) {
+        this.#unresolved.add(host);
+        this.logger.warn({ host }, "a trusted proxy's name does not resolve");
+      }
       return this.#lastFound.get(host) ?? [];
     }
   }

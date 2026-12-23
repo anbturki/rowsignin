@@ -21,8 +21,11 @@ export const database = new pg.Pool({
   options: "-c search_path=pg_catalog,pg_temp",
 });
 
-export async function startServer(extra: Record<string, string> = {}) {
-  const child = Bun.spawn(["bun", join(import.meta.dir, "../src/main.ts")], {
+export function launch(
+  extra: Record<string, string>,
+  stdout: "inherit" | "pipe" = "inherit",
+) {
+  return Bun.spawn(["bun", join(import.meta.dir, "../src/main.ts")], {
     env: {
       PATH: process.env.PATH,
       AUTH_PORT: String(PORT),
@@ -32,15 +35,19 @@ export async function startServer(extra: Record<string, string> = {}) {
       AUTH_SECRET_KEY: SECRET_KEY,
       AUTH_REDIRECT_URLS: APP,
       AUTH_SMTP_URL: required("TEST_SMTP_URL"),
-      AUTH_SMTP_ALLOW_PLAINTEXT: "true",
+      AUTH_SMTP_ALLOW_PLAINTEXT: "mail,127.0.0.1",
       AUTH_EMAIL_FROM: "Test <auth@example.com>",
       AUTH_TRUSTED_PROXIES: "localhost",
       AUTH_LOG_LEVEL: process.env.TEST_LOG_LEVEL ?? "error",
       ...extra,
     },
-    stdout: "inherit",
+    stdout,
     stderr: "inherit",
   });
+}
+
+export async function startServer(extra: Record<string, string> = {}) {
+  const child = launch(extra);
   for (let tries = 0; tries < 100; tries += 1) {
     const answer = await fetch(`${URL_BASE}/readyz`).catch(() => undefined);
     if (answer?.ok) return child;

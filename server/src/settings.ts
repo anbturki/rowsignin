@@ -6,6 +6,7 @@ import {
   type ProviderId,
   SIGN_UP_MODES,
 } from "./constants";
+import { isUsableMailServer, plaintextRuleOf } from "./email/mail-server";
 import { LOG_LEVELS } from "./logger";
 import { isUsableRedirect } from "./security/redirects";
 import { isProxyName } from "./security/trusted-proxies";
@@ -100,8 +101,13 @@ const schema = z.object({
   PASSWORD_MIN_LENGTH: whole(10, 8, 64),
   BLOCK_DISPOSABLE_EMAILS: flag,
 
-  SMTP_URL: z.url({ protocol: /^smtps?$/ }),
-  SMTP_ALLOW_PLAINTEXT: flag,
+  SMTP_URL: z
+    .url({ protocol: /^smtps?$/, abort: true })
+    .refine(
+      isUsableMailServer,
+      "must name a host, and must not set the host, TLS or a proxy after a ?",
+    ),
+  SMTP_ALLOW_PLAINTEXT: text.default("false"),
   EMAIL_FROM: text,
 
   OIDC_NAME: text.max(60).default("Single sign-on"),
@@ -120,6 +126,7 @@ export interface ProviderSettings {
 
 export type Settings = z.output<typeof schema> & {
   readonly issuer: string;
+  readonly allowsPlaintextEmail: boolean;
   readonly providers: readonly ProviderSettings[];
 };
 
@@ -182,8 +189,18 @@ export function readSettings(variables: Variables): Settings {
       `${PREFIX}OIDC_ISSUER must be https, except inside your own network with ${PREFIX}OIDC_ALLOW_PRIVATE.`,
     );
   }
+  const allowsPlaintextEmail = plaintextRuleOf(
+    settings.SMTP_URL,
+    settings.SMTP_ALLOW_PLAINTEXT,
+  );
+  if (allowsPlaintextEmail === undefined) {
+    throw new Error(
+      `${PREFIX}SMTP_ALLOW_PLAINTEXT does not name the host in ${PREFIX}SMTP_URL. Remove it to send only encrypted email, or add that host to send without encryption.`,
+    );
+  }
   return {
     ...settings,
+    allowsPlaintextEmail,
     issuer: settings.JWT_ISSUER ?? `${settings.PUBLIC_URL}${API_PATH}`,
     providers,
   };

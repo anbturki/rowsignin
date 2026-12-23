@@ -9,6 +9,7 @@ import {
   codeOf,
   database,
   emailTo,
+  launch,
   newCaller,
   newEmail,
   PASSWORD,
@@ -480,6 +481,18 @@ test("functions the app's login planted never run as the server's", async () => 
     "select has_schema_privilege('app_owner', 'auth', 'usage') as reads, (select count(*)::int from public.ran_as) as ran",
   );
   expect(rows).toEqual([{ reads: false, ran: 0 }]);
+});
+
+test("no start when email could leave unencrypted for a host not named", async () => {
+  const refused: Record<string, string>[] = [
+    { AUTH_SMTP_ALLOW_PLAINTEXT: "mail" },
+    { AUTH_SMTP_URL: "smtp://smtp.example.com?requireTLS=false" },
+  ];
+  for (const settings of refused) {
+    const child = launch(settings, "pipe");
+    expect(await child.exited).toBe(1);
+    expect(await new Response(child.stdout).text()).toContain("AUTH_SMTP_");
+  }
 });
 
 test("revoking the signing keys ends every access token", async () => {

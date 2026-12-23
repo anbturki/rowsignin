@@ -71,7 +71,7 @@ const openMailer = (settings: Settings, logger: Logger) =>
   new Mailer({
     url: settings.SMTP_URL,
     from: settings.EMAIL_FROM,
-    allowPlaintext: settings.SMTP_ALLOW_PLAINTEXT,
+    allowPlaintext: settings.allowsPlaintextEmail,
     logger,
   });
 
